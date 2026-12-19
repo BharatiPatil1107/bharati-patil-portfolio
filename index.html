@@ -63,6 +63,7 @@ h2::after{content:"";display:block;width:54px;height:4px;border-radius:4px;backg
 .job small{color:var(--teal)}
 .job ul{color:var(--mut);padding-left:20px;margin:10px 0 0}
 .sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.sn{margin:10px 0 0;color:var(--mut);font-size:15px}
 .sk h3{margin:0 0 10px;font-size:17px;color:var(--cor)}
 .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:14px;text-align:center}
@@ -187,11 +188,12 @@ const sk={
 "APIs and backend":"REST APIs, GraphQL, GetConnect, Postman, Firebase (Auth, FCM, Crashlytics), SQL",
 "Integrations":"Razorpay, Google Maps, WebRTC, Socket.IO, Push Notifications, CallKit, Deep Linking, In-App Subscriptions, QR/Barcode Scanning, Bluetooth, PDF Invoices, Odoo",
 "CI/CD and release":"Codemagic, GitHub Actions, Release Signing, Play Store & App Store Publishing",
-"Native Android and iOS (working knowledge)":"Kotlin, Swift, Platform Channels, Android Studio, Xcode",
+"Native Android and iOS":"Kotlin, Swift, Platform Channels, Android Studio, Xcode, Release Signing",
 "Tools":"Android Studio, Xcode, VS Code, Git, GitHub, GitLab",
 "Testing and practices":"Unit Testing, Widget Testing, Debugging, Agile/Scrum",
 "Web (additional)":"React.js, Next.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, WordPress"
 };
+const skn={'Native Android and iOS':'Working knowledge of native Kotlin (Android) and Swift (iOS). I connect Flutter to native code through Platform Channels, as in OttoCRM, and use Android Studio and Xcode to build, sign and publish apps to Google Play and the App Store.'};
 const tags=s=>'<div class="tags">'+s.split(/,\s*(?![^()]*\))/).map(t=>'<span>'+t+'</span>').join('')+'</div>';
 const card=a=>{let l='';
 if(a[3])l+='<a href="'+a[3]+'">Google Play</a>';
@@ -199,7 +201,7 @@ if(a[4])l+='<a href="'+a[4]+'">App Store</a>';
 const ic=a[0].replace(/[^A-Za-z ]/g,'').split(' ').slice(0,2).map(w=>w[0]).join('');return '<div class="card"><div class="top"><div class="ic">'+ic+'</div><h3>'+a[0]+'</h3></div><p>'+a[1]+'</p>'+tags(a[2])+(l?'<div class="store">'+l+'</div>':'')+'</div>'};
 document.getElementById('pub').innerHTML=pub.map(card).join('');
 document.getElementById('oth').innerHTML=oth.map(card).join('');
-document.getElementById('sk').innerHTML=Object.entries(sk).map(([k,v])=>'<div><h3>'+k+'</h3>'+tags(v)+'</div>').join('');
+document.getElementById('sk').innerHTML=Object.entries(sk).map(([k,v])=>'<div><h3>'+k+'</h3>'+tags(v)+(skn[k]?'<p class="sn">'+skn[k]+'</p>':'')+'</div>').join('');
 const mb=document.getElementById('mb'),lk=document.getElementById('lk');
 mb.onclick=()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')};
 lk.querySelectorAll('a').forEach(a=>a.onclick=()=>{lk.classList.remove('open');mb.setAttribute('aria-expanded',false)});
